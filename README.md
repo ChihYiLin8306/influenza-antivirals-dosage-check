@@ -118,7 +118,7 @@ The dosing rules are kept separate from user interaction, so they can be tested 
 
 ## Design decisions
 
-This section explains where sources differ, or where community pharmacy practice in Taiwan shaped the design.
+This section explains where sources differ, or where community pharmacy practice in Taiwan shaped the design. Because the tool is designed for practice in Taiwan, it follows Taiwanese sources first, and uses the CDC only where Taiwanese sources are silent or unclear. For children, it generally follows the Pediatric Infectious Diseases Society of Taiwan (ref 1), because its recommendations are written specifically for pediatric patients. Exceptions are explained below.
 
 ### Practical considerations
 
@@ -126,7 +126,7 @@ This section explains where sources differ, or where community pharmacy practice
 
 ### Age
 
-- **Oseltamivir treatment: 1 month and older,** per the Pediatric Infectious Diseases Society of Taiwan (ref 1). The Taiwan package insert gives a dose for infants under 1 year, but states that efficacy in this age group has not been established (ref 5). The CDC recommends treatment at any age (ref 3).
+- **Oseltamivir treatment: 1 month and older,** per ref 1. The Taiwan package insert gives a dose for infants under 1 year, but states that efficacy in this age group has not been established (ref 5). The CDC recommends treatment at any age (ref 3).
 - **Oseltamivir prevention: 3 months and older,** per ref 1 and the CDC (ref 3). The Taiwan package insert gives prevention doses only from 1 year (ref 5).
 - **Zanamivir treatment: 5 years and older,** per ref 1 and the Taiwan package insert (ref 7). In the US, treatment is approved from age 7 (ref 3).
 - **Peramivir pediatric age range: 1 month to under 18 years,** per ref 1. The dosing section of the Taiwan package insert refers only to "children" without an age range, although its pharmacokinetic data include children under 16 years (ref 2). The CDC gives a pediatric dose for ages 6 months to 12 years (ref 3).
