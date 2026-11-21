@@ -2,52 +2,15 @@
 
 A command-line tool that checks dosing for four influenza antivirals: **oseltamivir, zanamivir, peramivir, and baloxavir**. Each result includes the reference it is based on.
 
-I am a community pharmacist in Taiwan. At the counter, patients sometimes mention liver or kidney problems. Even without them, the dosage can vary with age, weight, and whether it is used for treatment or prevention. Pharmacists must review every prescription before dispensing, so I built this tool to help with that review. It covers the three antivirals most often dispensed in community pharmacies (oseltamivir, zanamivir, and baloxavir), plus peramivir.
+As a community pharmacist in Taiwan, I review prescriptions before medications are dispensed. Depending on the medication, the dosage may vary with age, weight, kidney and liver function, and whether the medication is used for treatment or prevention. This is a **proof of concept** that supports pharmacists in checking influenza antiviral medication dosage.
 
 
-## Features
+## Disclaimer
 
-- **All four antivirals:** results from one set of patient data
-- **Age:** minimum age for each drug, and age-based dosing
-- **Weight:** mg/kg dosing for infants (oseltamivir), mg/kg dosing for infants and children (peramivir), and weight bands for oseltamivir and baloxavir
-- **Renal function:** accounts for creatinine clearance (CrCl), hemodialysis, or peritoneal dialysis
-- **Hepatic function:** accounts for Child-Pugh class
-- **Treatment or prevention:** dosing based on which is selected
-- **Input validation:** re-prompts when a value is not a number or is out of range
+This project is for proof-of-concept purposes only. It is not a medical device and must not be used for clinical decisions. Always check the current package insert and clinical guidelines, and use professional judgment.
 
-## How it works
 
-Each dosing function checks restrictions in a fixed order. If a restriction applies, it returns a message right away. Otherwise, it returns the dose. The diagram below shows the order for oseltamivir.
-
-```mermaid
-flowchart TD
-    A["Patient data"] --> B{"Age under 1 month?"}
-    B -- Yes --> B1["Not indicated"]
-    B -- No --> C{"Prevention and age under 3 months?"}
-    C -- Yes --> C1["Not recommended"]
-    C -- No --> D["Base dose (mg) by age and weight"]
-    D --> E{"Severe hepatic impairment?"}
-    E -- Yes --> E1["Not studied"]
-    E -- No --> F{"CrCl 60 mL/min or below, or on dialysis?"}
-    F -- Yes --> H{"Age 13 years or older?"}
-    H -- No --> H1["Insufficient data in children"]
-    H -- Yes --> H2["Dose adjustment by renal function or dialysis status, for treatment or prevention"]
-    F -- No --> G{"Treatment or prevention?"}
-    G -- Treatment --> G1["Base dose BID for 5 days"]
-    G -- Prevention --> G2["Base dose QD for 10 days"]
-```
-
-## How to run
-
-Requires Python 3 (tested with Python 3.12). No external packages are needed.
-
-```bash
-git clone https://github.com/ChihYiLin8306/influenza-antivirals-dosage-check.git
-cd influenza-antivirals-dosage-check
-python3 main.py
-```
-
-### Example
+## Example
 
 A 35-year-old patient weighing 68 kg, with CrCl 45 mL/min, no dialysis, normal hepatic function, for treatment:
 
@@ -85,6 +48,39 @@ References:
 6. Drugs.com
 7. RELENZA (zanamivir) Taiwan package insert (Oct 13, 2017)
 ```
+
+## How it works
+
+Each dosing function checks restrictions in a fixed order. If a restriction applies, it returns a message right away. Otherwise, it returns the dose. The diagram below shows the order for oseltamivir.
+
+```mermaid
+flowchart TD
+    A["Patient data"] --> B{"Age under 1 month?"}
+    B -- Yes --> B1["Not indicated"]
+    B -- No --> C{"Prevention and age under 3 months?"}
+    C -- Yes --> C1["Not recommended"]
+    C -- No --> D["Base dose (mg) by age and weight"]
+    D --> E{"Severe hepatic impairment?"}
+    E -- Yes --> E1["Not studied"]
+    E -- No --> F{"CrCl 60 mL/min or below, or on dialysis?"}
+    F -- Yes --> H{"Age 13 years or older?"}
+    H -- No --> H1["Insufficient data in children"]
+    H -- Yes --> H2["Dose adjustment by renal function or dialysis status, for treatment or prevention"]
+    F -- No --> G{"Treatment or prevention?"}
+    G -- Treatment --> G1["Base dose BID for 5 days"]
+    G -- Prevention --> G2["Base dose QD for 10 days"]
+```
+
+## How to run
+
+Requires Python 3 (tested with Python 3.12). No external packages are needed.
+
+```bash
+git clone https://github.com/ChihYiLin8306/influenza-antivirals-dosage-check.git
+cd influenza-antivirals-dosage-check
+python3 main.py
+```
+
 
 ## How to run the tests
 
@@ -175,10 +171,4 @@ This section explains where sources differ, or where community pharmacy practice
 6. Drugs.com
 7. RELENZA (zanamivir) Taiwan package insert (Oct 13, 2017)
 
-## Use of AI tools
 
-Claude (Anthropic) was used for code review and debugging. All dosing rules, clinical decisions, and source annotations were written by the author.
-
-## Disclaimer
-
-This project is for portfolio purposes only. It is not a medical device and must not be used for clinical decisions. Always check the current package insert and clinical guidelines, and use professional judgment.
