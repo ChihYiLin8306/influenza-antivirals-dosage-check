@@ -73,7 +73,7 @@ flowchart TD
 
 ## How to run
 
-Requires Python 3 (tested with Python 3.12). No external packages are needed.
+Requires Git and Python 3 (tested with Python 3.12). No external packages are needed.
 
 ```bash
 git clone https://github.com/ChihYiLin8306/influenza-antivirals-dosage-check.git
@@ -82,6 +82,7 @@ cd influenza_dosage_check
 python3 main.py
 ```
 
+On Windows, use `python` instead of `python3`.
 
 ## How to run the tests
 
