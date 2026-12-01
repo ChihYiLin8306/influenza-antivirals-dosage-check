@@ -78,6 +78,7 @@ Requires Python 3 (tested with Python 3.12). No external packages are needed.
 ```bash
 git clone https://github.com/ChihYiLin8306/influenza-antivirals-dosage-check.git
 cd influenza-antivirals-dosage-check
+cd influenza_dosage_check
 python3 main.py
 ```
 
